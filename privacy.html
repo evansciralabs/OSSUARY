@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- opened on its own or inside a frame: nothing remote, nothing scripted -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAIJU-BLUE · HEARTHGLOAM · OSSUARY | Privacy Protocol</title>
+<style>
+  :root{
+    --primary:#0ff; --secondary:#0f0; --silver:#c0c0c0;
+    --dark-bg:#050a19; --mid-bg:#1a2238; --line:#1e293b;
+    --txt:#cbd5e1; --dim:#64748b; --warn:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 18px 80px;
+    background:var(--dark-bg); color:var(--txt);
+    font-family:'Courier New',monospace; font-size:14px; line-height:1.75;
+    max-width:760px; margin-inline:auto;
+  }
+  h1{
+    font-size:1.4rem; letter-spacing:.16em; color:var(--primary);
+    text-shadow:0 0 10px rgba(0,255,255,.6),0 0 20px rgba(0,255,255,.3);
+    border-bottom:1px solid rgba(0,255,255,.3); padding-bottom:14px; margin-bottom:6px;
+  }
+  .sub{color:var(--dim); font-size:11px; letter-spacing:.2em; margin-bottom:34px}
+  h2{
+    font-size:.95rem; letter-spacing:.14em; color:var(--secondary);
+    margin-top:38px; margin-bottom:10px;
+    text-shadow:0 0 8px rgba(0,255,0,.35);
+  }
+  h3{font-size:.8rem;letter-spacing:.1em;color:var(--silver);margin:22px 0 6px}
+  p{margin:0 0 14px}
+  strong{color:#fff}
+  em{color:var(--primary);font-style:normal}
+  code{background:rgba(0,255,255,.07);padding:1px 5px;color:var(--primary);font-size:.85em}
+  ul{margin:0 0 16px;padding-left:20px}
+  li{margin-bottom:7px}
+  .plate{
+    border:1px solid var(--line); border-left:3px solid var(--primary);
+    background:rgba(26,34,56,.45); padding:14px 16px; margin:18px 0;
+  }
+  .plate.warn{border-left-color:var(--warn)}
+  .plate.warn strong{color:var(--warn)}
+  .k{color:var(--dim);font-size:11px;letter-spacing:.16em;display:block;margin-bottom:5px}
+  footer{
+    margin-top:50px;padding-top:18px;border-top:1px solid var(--line);
+    color:var(--dim);font-size:11px;letter-spacing:.1em;
+  }
+  a{color:var(--primary)}
+</style>
+</head>
+<body>
+
+<h1>KAIJU-BLUE · HEARTHGLOAM · OSSUARY // Privacy Protocol</h1>
+<div class="sub">LOCAL-FIRST · NO TELEMETRY · NO ACCOUNT · NO NETWORK</div>
+
+<p>
+  This document covers the three standalone instruments that share one take store:
+  <strong>KAIJU-BLUE</strong> (a dread organ and kaiju sound-design instrument),
+  <strong>HEARTHGLOAM</strong> (its tabletop-RPG fork) and <strong>OSSUARY</strong>
+  (a spectral dynamics processor). Each is a single HTML file. It is written to be
+  <strong>checkable</strong>: every claim corresponds to something in the file, and where a
+  protection is partial or a risk is real, it is named as such.
+</p>
+<p>
+  It does not cover the SRC-D2 dashboard, which has its own protocol. A HEARTHGLOAM
+  campaign file is an ordinary dashboard file, and once you import it there, the
+  dashboard's protocol governs the copy it holds.
+</p>
+
+<div class="plate">
+  <span class="k">THE SHORT VERSION</span>
+  Nothing you make leaves your device. Each file carries a browser policy that forbids
+  every network request the page itself could make, so there is no analytics endpoint, no
+  crash reporter, no account and no server that holds your work. What you record, build
+  and save stays in your browser's storage until you clear it, and in the files you
+  choose to download until you delete them. The instruments have nowhere to phone home to.
+</div>
+
+<h2>I. What Is Stored on Your Device</h2>
+<p>
+  Two kinds of browser storage are used, on the device and under the site address the
+  page was opened from.
+</p>
+
+<h3>Settings and work</h3>
+<ul>
+  <li><strong>KAIJU-BLUE and HEARTHGLOAM</strong> keep their settings in
+      <code>localStorage</code>: keys that start <code>kj_</code> in KAIJU-BLUE and
+      <code>hg_</code> in HEARTHGLOAM. They hold things like the scene number, the dial
+      sets you shrank, view options and MIDI choices.</li>
+  <li><strong>HEARTHGLOAM also keeps your tabletop work</strong>: campaigns, scenes, the
+      party, maps and encounter state in <code>localStorage</code>, and the pictures and
+      library you added in <code>IndexedDB</code> (<code>hg_art</code>,
+      <code>hg_lib</code>). Pictures you add stay on the device and are not sent anywhere.</li>
+  <li><strong>OSSUARY</strong> does not use <code>localStorage</code> or
+      <code>sessionStorage</code>. Its settings live in the page while it is open, and in
+      whatever you choose to save.</li>
+  <li>A single short-lived key (<code>kj_resume</code> or <code>hg_resume</code>) in
+      <code>sessionStorage</code> carries a setting across a reload, and goes when the tab
+      closes.</li>
+</ul>
+
+<h3>The take store</h3>
+<p>
+  Recordings you make and the processed versions OSSUARY makes are kept in one
+  <code>IndexedDB</code> database named <code>srcd-takes</code>. It is how a take recorded
+  in KAIJU-BLUE or HEARTHGLOAM reaches OSSUARY, and how a processed take comes back. The
+  three files see each other's takes only because they are opened from the same site
+  address; the browser does not let any other site read it.
+</p>
+<ul>
+  <li><strong>What a record holds:</strong> the audio, its name, length, sample rate and
+      channel count, the patch or preset name, the scene and take numbers, which app made
+      it, which take it was processed from, and when.</li>
+  <li><strong>How many:</strong> each app keeps its own newest 6, as many of them as fit in
+      400 MB, and the newest always stays. Older ones are removed to make room.</li>
+  <li><strong>The apps tell each other</strong> that a take arrived through a browser
+      channel on the same site. No message leaves the browser.</li>
+  <li>Takes are labelled by the app that made them, so each instrument's list shows what is
+      its own.</li>
+</ul>
+
+<p>
+  Clearing your browser's site data erases all of it. There is no copy anywhere else,
+  which is the point and also the risk: <em>if you have not saved it as a file, it is not
+  backed up.</em>
+</p>
+
+<h2>II. The Network: There Is None</h2>
+<div class="plate">
+  <span class="k">STATED PLAINLY</span>
+  <strong>There is no telemetry.</strong> No usage analytics, no error reporting, no
+  heartbeat, no remote configuration, no fonts or scripts fetched from anywhere.
+</div>
+<p>
+  Each file carries a <strong>Content-Security-Policy</strong>. It starts from "nothing is
+  allowed" and then names only what the page needs: its own inline script and style,
+  data and blob addresses for audio, images and fonts it builds itself, and (in
+  KAIJU-BLUE and HEARTHGLOAM) pictures from the same folder it was loaded from. It names
+  no host, and it forbids network requests, forms and base-address changes. The browser
+  enforces it and nothing in the page can loosen it. A request to anywhere else is
+  refused by the browser, not just left unmade.
+</p>
+<p>
+  HEARTHGLOAM's SYSTEM page includes a self-test that tries to reach a made-up address
+  through each network path and reports whether each one was refused.
+</p>
+
+<h3>The one contact: where the page came from</h3>
+<p>
+  Opening the page is an ordinary web request. If it is served from a web host such as
+  GitHub Pages, that host sees what it sees for any page load: your IP address, your
+  browser and the time. That is the host's, not the instrument's. KAIJU-BLUE and
+  HEARTHGLOAM also load their picture files from the same folder, and the host sees
+  those requests the same way. Opened from a file on your own machine, nothing leaves it.
+</p>
+
+<h2>III. Microphone, Camera and MIDI</h2>
+<p>
+  Each of these is asked for by the browser, on your action, and can be refused. Neither
+  KAIJU-BLUE, HEARTHGLOAM nor OSSUARY contains any code that records video, and none
+  uploads audio or pictures for processing.
+</p>
+<ul>
+  <li><strong>Microphone, to read device names.</strong> KAIJU-BLUE and HEARTHGLOAM briefly
+      open the microphone so that the browser will give the names of your speakers and
+      headphones for the output choice, then stop it at once.</li>
+  <li><strong>Microphone, as a source.</strong> OSSUARY can take the microphone or a line
+      input as a live source to process. It keeps only what you record or render, as a
+      take.</li>
+  <li><strong>Room meter (HEARTHGLOAM).</strong> When you switch it on, the microphone feeds
+      a level meter in the page. Nothing is recorded, and the meter's own sound output is
+      silent. The page says so when it starts.</li>
+  <li><strong>Camera, WATCH (HEARTHGLOAM).</strong> On a phone, LINK's WATCH uses the back
+      camera to read a code shown on another device in the same room, so that the two can
+      pair without a network. The picture is read in the page to find the code.</li>
+  <li><strong>MIDI</strong> (KAIJU-BLUE and HEARTHGLOAM). The browser's MIDI interface lists
+      each device's manufacturer-supplied name, such as "Keystation 88". That is hardware
+      identification rather than personal data, but it makes a given rig recognisable
+      across sessions. Note data is used for playing and is not stored or sent. Your MIDI
+      choices are kept in settings.</li>
+</ul>
+
+<h2>IV. Between the Apps and Devices</h2>
+<ul>
+  <li><strong>The take store</strong> (section I) is the one thing the three apps share,
+      and it works only between files opened from the same site.</li>
+  <li><strong>HEARTHGLOAM's stage window</strong> (the projector view) is a pop-up opened
+      by the page itself. The two windows talk to each other inside the browser, and
+      the page checks where a message came from.</li>
+  <li><strong>HEARTHGLOAM's LINK</strong> between devices uses codes shown on screens and
+      read by a camera, or a wired second screen. No network is involved, and pictures do
+      not travel by LINK.</li>
+  <li><strong>A shared KAIJU-BLUE patch link</strong> carries the patch in the address after
+      the <code>#</code>. Browsers do not send that part to the web host. It is, however, in
+      the link itself, so it goes wherever you paste the link.</li>
+  <li><strong>OSSUARY inside another host</strong> (ØMNI_FRΛMΞ or STRΛTΛ) is processed by
+      that host's own rules and protocol, not this one.</li>
+</ul>
+
+<h2>V. Files You Save</h2>
+<p>
+  Everything you save is made in your browser and written by the browser's own download.
+  The instruments do not send a file anywhere.
+</p>
+<ul>
+  <li><strong>Take WAVs</strong> carry metadata inside the file: the patch name, scene and
+      take numbers, and the date and time. Anyone you give the file to can read
+      it.</li>
+  <li><strong>Ringtones</strong> are made on the device from a take. They are plain 16-bit
+      WAV with no metadata chunks, trimmed and levelled, so the file holds the sound and
+      nothing else. The file's name still carries the take's name.</li>
+  <li><strong>HEARTHGLOAM campaign files</strong> (<code>.srcd</code>, or a <code>.zip</code>
+      with its pictures) hold the whole campaign: names, notes, scenes, party, maps and the
+      pictures you added. They are named with the prefix you type and the time, and they are
+      not encrypted. Treat one like any document that holds your notes.</li>
+  <li><strong>Copy buttons</strong> write to the system clipboard on your tap and never
+      read from it. The clipboard is shared with every other app on the device.</li>
+</ul>
+
+<h2>VI. What This Protocol Does Not Cover</h2>
+<div class="plate warn">
+  <span class="k">HONEST LIMITS</span>
+  <ul style="margin-bottom:0">
+    <li>Browser storage is <strong>not encrypted</strong> against someone holding your
+        unlocked device. The take store and HEARTHGLOAM's campaign data sit in plain
+        form. There is no vault and no login in these instruments.</li>
+    <li>Files <strong>you</strong> save and share carry whatever is in them, including the
+        metadata in take WAVs and everything in a campaign file.</li>
+    <li>If the page is served from a web host, that host sees the page load and the
+        picture requests, as described in section II.</li>
+    <li>A browser extension with page access can read anything on the page. No web
+        application can defend against that, and one claiming otherwise is misinforming
+        you.</li>
+    <li>Errors the browser reports by itself, such as an uncaught exception in the
+        developer console, are printed by the browser and stay on the device.</li>
+    <li>The instruments have not been audited by a third party. The claims above were
+        checked by reading the files and by running them in a test browser, not on every
+        phone, browser and operating system.</li>
+  </ul>
+</div>
+
+<footer>
+  KAIJU-BLUE · HEARTHGLOAM · OSSUARY<br>
+  This protocol describes the builds it ships with (KAIJU-BLUE B17.3, HEARTHGLOAM F40,
+  OSSUARY r21). Where the code and this document disagree, the code is what runs; report
+  the discrepancy as a bug.
+</footer>
+
+</body>
+</html>

@@ -70,11 +70,14 @@
        at -3 dB and the LFE left out, leading silence trimmed up to 3 s, the first 30 s with a 1.5 s fade when longer, peak -1 dBFS,
        at most +24 dB, TPDF dither; saved as NAME-ringtone.wav). The last RENDER (also of a file that is not a take) is listed at
        the top as LAST RENDER with RING. ringMake is the same code as HEARTHGLOAM F40's. Face only: the engine, the module span and
-       RENDER's own file are as in r20. -->
+       RENDER's own file are as in r20.
+     r22 · PRIVACY link. Sys page, last line: 'privacy' is a real link to privacy.html beside the page (new tab, noopener, labelled
+       PRIVACY POLICY, OPENS IN A NEW TAB), plus <link rel="privacy-policy"> in the head. Nothing else moved; the CSP is unchanged. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="privacy-policy" href="privacy.html">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob: data:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>OSSUARY</title>
 <style>
@@ -234,6 +237,8 @@ body.boot .kn svg{animation:bootWell .55s cubic-bezier(.2,.8,.2,1) both;animatio
 body.boot .scope{overflow:hidden}
 body.boot .scope::after{content:'';position:absolute;top:0;bottom:0;left:0;width:18%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(233,228,214,.42),transparent);animation:bootSweep 1.2s cubic-bezier(.4,0,.2,1) both}
 @media (prefers-reduced-motion:reduce){body.boot .dock .tab,body.boot .kn svg,body.boot .scope::after{animation:none}}
+
+#pv-link{color:inherit;text-decoration:underline;text-underline-offset:2px}#pv-link:focus-visible{outline:1px solid var(--dim);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -330,6 +335,7 @@ body.boot .scope::after{content:'';position:absolute;top:0;bottom:0;left:0;width
   </div>
     <div class="note">series = 200 hz and its harmonics plus one stray 530 hz tone · aim exhume at 200 hz, raise target and resurrect: the stray tone should stay removed</div>
     <div class="note">presets and compare slots hold the sound (stages, gate curve, aims); level, bypass, audition, match and split stay put · keys: [ ] preset · C compare · swipe the page or tap the dock · drag a skull up/down, shift = fine, double-tap resets · smoke = input level (-120..0 db) · blood = removed · antidote = restored · keys: B bypass · G match · M audition · N audit stage · O order · K skull</div>
+    <div class="note"><a id="pv-link" href="privacy.html" target="_blank" rel="noopener" aria-label="PRIVACY POLICY, OPENS IN A NEW TAB">privacy</a></div>
   </article>
 </div></section>
 <nav class="dock" id="dock" role="tablist"><button class="tab" id="tab-0" role="tab" aria-selected="false"><i class="led" id="led-gte"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16C7 16 7 7 12 7S17 16 21 16"/></svg><span>Gate</span></button><button class="tab" id="tab-1" role="tab" aria-selected="false"><i class="led" id="led-con"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6M10 19V6M15 19v-9M20 19V4"/></svg><span>Crypt</span></button><button class="tab" id="tab-2" role="tab" aria-selected="false"><i class="led" id="led-son"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19c0-9 4-13 9-13s9 4 9 13z"/></svg><span>Shroud</span></button><button class="tab" id="tab-3" role="tab" aria-selected="false"><i class="led" id="led-von"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h6l2-13 2 9 2-9 2 13h6"/></svg><span>Velvet</span></button><button class="tab" id="tab-4" role="tab" aria-selected="false"><i class="led" id="led-eon"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v11M7 10l5-5 5 5M5 20h14"/></svg><span>Exhume</span></button><button class="tab" id="tab-5" role="tab" aria-selected="false"><i class="led" id="led-rsr"></i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="3.5" ry="4.5"/><path d="M12 12.5V21M7.5 16.5h9"/></svg><span>Resurrect</span></button><button class="tab" id="tab-6" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/></svg><span>Loss</span></button><button class="tab" id="tab-7" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><span>Sys</span></button><i id="ind"></i></nav>
