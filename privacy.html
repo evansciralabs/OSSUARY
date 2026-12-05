@@ -90,17 +90,28 @@
   <li><strong>KAIJU-BLUE and HEARTHGLOAM</strong> keep their settings in
       <code>localStorage</code>: keys that start <code>kj_</code> in KAIJU-BLUE and
       <code>hg_</code> in HEARTHGLOAM. They hold things like the scene number, the dial
-      sets you shrank, view options and MIDI choices.</li>
+      sets you shrank, view options, the keyboard slide mode and MIDI choices.</li>
   <li><strong>HEARTHGLOAM also keeps your tabletop work</strong>: campaigns, scenes, the
       party, maps and encounter state in <code>localStorage</code>, and the pictures and
       library you added in <code>IndexedDB</code> (<code>hg_art</code>,
-      <code>hg_lib</code>). Pictures you add stay on the device and are not sent anywhere.</li>
+      <code>hg_lib</code>). Pictures you add stay on the device and are not sent anywhere.
+      The same store also keeps small preview copies of monster pictures (a few kilobytes
+      each), made on the device so the lists open quickly; they go when the picture they
+      belong to is replaced or removed, or when you clear the site's data.</li>
   <li><strong>OSSUARY</strong> does not use <code>localStorage</code> or
       <code>sessionStorage</code>. Its settings live in the page while it is open, and in
       whatever you choose to save.</li>
   <li>A single short-lived key (<code>kj_resume</code> or <code>hg_resume</code>) in
       <code>sessionStorage</code> carries a setting across a reload, and goes when the tab
       closes.</li>
+  <li><strong>Between open tabs:</strong> tabs of these instruments in the same browser pass
+      short notes to each other inside the browser, never over the network. KAIJU-BLUE and
+      HEARTHGLOAM each tell their other tabs when they are turned on, so only the newest
+      one plays; when another HEARTHGLOAM tab saves the table or the book, this tab stops
+      saving them (and says so) instead of overwriting newer work; the open
+      tabs follow each other's saved settings through the browser's own storage events;
+      and the take store tells the other tabs when a take is added, so their
+      lists stay current.</li>
 </ul>
 
 <h3>The take store</h3>
@@ -137,8 +148,10 @@
 </div>
 <p>
   Each file carries a <strong>Content-Security-Policy</strong>. It starts from "nothing is
-  allowed" and then names only what the page needs: its own inline script and style,
-  data and blob addresses for audio, images and fonts it builds itself, and (in
+  allowed" and then names only what the page needs: its own script, pinned by a
+  cryptographic hash so the browser runs exactly that script and no other (a script
+  added to the page, an inline event handler or a <code>javascript:</code> link is
+  refused), its inline style, data and blob addresses for audio, images and fonts it builds itself, and (in
   KAIJU-BLUE and HEARTHGLOAM) pictures from the same folder it was loaded from. It names
   no host, and it forbids network requests, forms and base-address changes. The browser
   enforces it and nothing in the page can loosen it. A request to anywhere else is
@@ -245,8 +258,8 @@
 
 <footer>
   KAIJU-BLUE · HEARTHGLOAM · OSSUARY<br>
-  This protocol describes the builds it ships with (KAIJU-BLUE B17.3, HEARTHGLOAM F40,
-  OSSUARY r21). Where the code and this document disagree, the code is what runs; report
+  This protocol describes the builds it ships with (KAIJU-BLUE B17.9, HEARTHGLOAM F48,
+  OSSUARY r24). Where the code and this document disagree, the code is what runs; report
   the discrepancy as a bug.
 </footer>
 

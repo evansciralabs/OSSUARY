@@ -72,13 +72,23 @@
        the top as LAST RENDER with RING. ringMake is the same code as HEARTHGLOAM F40's. Face only: the engine, the module span and
        RENDER's own file are as in r20.
      r22 · PRIVACY link. Sys page, last line: 'privacy' is a real link to privacy.html beside the page (new tab, noopener, labelled
-       PRIVACY POLICY, OPENS IN A NEW TAB), plus <link rel="privacy-policy"> in the head. Nothing else moved; the CSP is unchanged. -->
+       PRIVACY POLICY, OPENS IN A NEW TAB), plus <link rel="privacy-policy"> in the head. Nothing else moved; the CSP is unchanged.
+     r23 · SEALED + QUALITY. The delivered file's script policy is exact script hashes (no 'unsafe-inline', no data: in script-src), set by the
+       build step; the engine, the worklet blob, RENDER and the take store are r22's. The data: worklet fallback is gone (blob first, then the ScriptProcessor
+       path, which runs the same processor class). Dim 7px labels now 5.3:1 (#82828b, were #6f6f78 at 4.0:1); the frequency ruler numbers (.5 to .58 alpha) and the red hot readout (#e6405f) pass 4.5:1 too. Narrow (<=380 px) or short (<=430 px) screens: the small
+       TOG buttons and POWER get an invisible 4 px hit margin above and below; nothing moves. The Sys page's last line now says the build (ossuary r23 · dec 3) after the privacy link, so a venue or a bug report can say which file is running.
+     r24 · REVIEW. RENDER reads a WAV's header first and a compressed file's length from the browser's media element, and refuses a file over the
+       limit before decoding it (a 40-minute m4a used to take 3.5 GB of memory before it was refused; an 11-minute WAV 350 MB). RING decodes only the
+       first 33 s of a WAV take (a 20-minute take used 780 MB). TAKES: a broken length or rate shows 0.0 s and 0k instead of Infinity or NaN, names
+       over 60 characters are clipped in the list (the full name is the button's tooltip, up to 300), and a take loaded or saved keeps at most 120
+       characters of its name. A burst of take-store messages from other tabs redraws the list once (it read the whole store once per message).
+       The letter shortcuts (K B M N O G [ ] C) wait while the TAKES drawer is open. Engine, worklet, RENDER output and the store format are r23's. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="privacy-policy" href="privacy.html">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob: data:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wXvXrCCUwsEWPrCCyWp31hn/xJBnmSC0qIMIqpGEc18=' 'sha256-+QLlexrMjCwiToPACg/TFDM1KpDWH1BPnVKNJ594lL4=' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>OSSUARY</title>
 <style>
 :root{--fg:#e9e4d6;--hi:#fff6dc;--dim:#8e8e96;--blood:#c2183b;--line:#26262e;--kb:52px;
@@ -96,14 +106,14 @@ button.tog.on,#pwr.on,.skp.on,.pi.on{color:var(--hi);background:linear-gradient(
 .scope{position:relative;height:96px;height:clamp(76px,10.5vh,104px);height:clamp(76px,10.5dvh,104px);border:1px solid #000;border-radius:3px;background:#050508;box-shadow:inset 0 0 0 1px #2a2a33}
 #disp{width:100%;height:100%;display:block}
 .ruler{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}
-.ruler span{position:absolute;left:0;right:0;border-top:1px solid rgba(233,228,214,.1);color:rgba(233,228,214,.5);font-size:8px;line-height:9px;padding-left:3px}
+.ruler span{position:absolute;left:0;right:0;border-top:1px solid rgba(233,228,214,.1);color:rgba(233,228,214,.58);font-size:8px;line-height:9px;padding-left:3px}
 .statrow{display:flex;gap:8px;align-items:center;min-height:16px}
 #stat{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:2px 6px;border:1px solid #000;border-radius:3px;background:#060608;box-shadow:inset 0 1px 4px #000;color:#cfc7b0;font-size:9px;text-transform:uppercase}
 #simtxt{color:var(--hi);font-size:9px;white-space:nowrap;text-transform:uppercase}
 .mon{display:grid;gap:6px}
 .mrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .key{display:grid;gap:1px;padding:4px 2px!important;text-align:center;line-height:1.1;min-width:0}
-.key small{font-size:7px;letter-spacing:.16em;color:#6f6f78}
+.key small{font-size:7px;letter-spacing:.16em;color:#82828b}
 .key b{font-size:10px;font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mrow2{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:8px;align-items:center}
 #lvlab{display:grid;grid-template-columns:34px minmax(60px,1fr) 58px;align-items:center;gap:6px;color:var(--dim);font-size:9px;text-transform:uppercase}
@@ -146,7 +156,7 @@ output{text-align:right;color:var(--fg);font-size:10px;font-variant-numeric:tabu
 #ledger{display:grid;gap:8px;padding:10px 12px;border:1px solid #000;border-radius:4px;background:linear-gradient(#101015,#0b0b0e);box-shadow:inset 0 2px 8px #000,0 1px 0 #2a2a33}
 .lr{display:grid;grid-template-columns:54px minmax(0,1fr) 58px;gap:8px;align-items:center;color:var(--dim);font-size:10px;text-transform:uppercase}
 .lr b,.grm b{font-weight:400;color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
-.lr b.hot,.grm b.hot{color:#d8294d}
+.lr b.hot,.grm b.hot{color:#e6405f}
 canvas.seg{width:100%;height:12px;display:block}
 .lf{font-size:10px;text-transform:uppercase;color:var(--dim)}
 .skg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -211,7 +221,7 @@ button,select{touch-action:manipulation}
 button.tog[disabled]{opacity:.38;cursor:default;pointer-events:none}
 .key.dim{opacity:.5}
 .kn.dim{opacity:.45}
-#stat.err{color:#d8294d}
+#stat.err{color:#e6405f}
 #inp{display:grid;gap:6px}
 body:not(.solo) #inp{display:none}
 #inp .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -239,6 +249,8 @@ body.boot .scope::after{content:'';position:absolute;top:0;bottom:0;left:0;width
 @media (prefers-reduced-motion:reduce){body.boot .dock .tab,body.boot .kn svg,body.boot .scope::after{animation:none}}
 
 #pv-link{color:inherit;text-decoration:underline;text-underline-offset:2px}#pv-link:focus-visible{outline:1px solid var(--dim);outline-offset:2px}
+
+@media (max-width:380px),(max-height:430px){button.tog,#pwr{position:relative}button.tog::after,#pwr::after{content:"";position:absolute;left:0;right:0;top:-4px;bottom:-4px}}
 </style>
 </head>
 <body>
@@ -335,7 +347,7 @@ body.boot .scope::after{content:'';position:absolute;top:0;bottom:0;left:0;width
   </div>
     <div class="note">series = 200 hz and its harmonics plus one stray 530 hz tone · aim exhume at 200 hz, raise target and resurrect: the stray tone should stay removed</div>
     <div class="note">presets and compare slots hold the sound (stages, gate curve, aims); level, bypass, audition, match and split stay put · keys: [ ] preset · C compare · swipe the page or tap the dock · drag a skull up/down, shift = fine, double-tap resets · smoke = input level (-120..0 db) · blood = removed · antidote = restored · keys: B bypass · G match · M audition · N audit stage · O order · K skull</div>
-    <div class="note"><a id="pv-link" href="privacy.html" target="_blank" rel="noopener" aria-label="PRIVACY POLICY, OPENS IN A NEW TAB">privacy</a></div>
+    <div class="note"><a id="pv-link" href="privacy.html" target="_blank" rel="noopener" aria-label="PRIVACY POLICY, OPENS IN A NEW TAB">privacy</a> · ossuary r24 · dec 4</div>
   </article>
 </div></section>
 <nav class="dock" id="dock" role="tablist"><button class="tab" id="tab-0" role="tab" aria-selected="false"><i class="led" id="led-gte"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16C7 16 7 7 12 7S17 16 21 16"/></svg><span>Gate</span></button><button class="tab" id="tab-1" role="tab" aria-selected="false"><i class="led" id="led-con"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19v-6M10 19V6M15 19v-9M20 19V4"/></svg><span>Crypt</span></button><button class="tab" id="tab-2" role="tab" aria-selected="false"><i class="led" id="led-son"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19c0-9 4-13 9-13s9 4 9 13z"/></svg><span>Shroud</span></button><button class="tab" id="tab-3" role="tab" aria-selected="false"><i class="led" id="led-von"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h6l2-13 2 9 2-9 2 13h6"/></svg><span>Velvet</span></button><button class="tab" id="tab-4" role="tab" aria-selected="false"><i class="led" id="led-eon"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v11M7 10l5-5 5 5M5 20h14"/></svg><span>Exhume</span></button><button class="tab" id="tab-5" role="tab" aria-selected="false"><i class="led" id="led-rsr"></i><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="3.5" ry="4.5"/><path d="M12 12.5V21M7.5 16.5h9"/></svg><span>Resurrect</span></button><button class="tab" id="tab-6" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7"/></svg><span>Loss</span></button><button class="tab" id="tab-7" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><span>Sys</span></button><i id="ind"></i></nav>
@@ -346,8 +358,9 @@ body.boot .scope::after{content:'';position:absolute;top:0;bottom:0;left:0;width
 <div id="takelist"></div>
 <div class="tkf"><button class="tog" id="bt-tkclear" type="button">CLEAR</button><span class="note">clear deletes every take, including the ones KAIJU-BLUE and HEARTHGLOAM made · tap twice</span></div>
 </aside>
-<script>
+<script>(function(){setTimeout(function(){if(window.__ossUp)return;var d=document.createElement("div");d.setAttribute("style","position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#000;color:#c9d1d9;font:14px/1.5 monospace;padding:24px;text-align:center");d.textContent="OSSUARY DID NOT START. RELOAD THE PAGE (HARD REFRESH). IF THIS KEEPS HAPPENING, THE FILE WAS CHANGED AFTER IT WAS PUBLISHED.";document.body.appendChild(d)},8000)})();</script><script>
 "use strict";
+window.__ossUp=1;
 /* ═══════════ SRC-D SHΛRΞD HΞΛDΞR · as the suite's faces carry it ═══════════ */
 const SRCD_HOSTED=!!(window.parent&&window.parent!==window);
 const SRCD_RATES={prefer:48000, min:44100, max:96000};
@@ -1612,6 +1625,7 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Escape'){ if(PLOPEN){ e.preventDefault(); plClose(true); } else document.body.classList.remove('dropping'); return; }
   if(e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const t=e.target; if(t && (t.tagName==='SELECT' || t.tagName==='TEXTAREA' || t.isContentEditable || (t.tagName==='INPUT' && t.type!=='range'))) return;
+  if(typeof TK_OPEN!=='undefined'&&TK_OPEN) return;   /* r24: the drawer is open: no shortcuts behind it */
   const k2=e.key.length===1?e.key.toLowerCase():e.key;
   if(k2==='k') setSkin(SKIN+1);
   else if(k2==='b') $('bt-byp').click();
@@ -2574,7 +2588,45 @@ function rndLayout(nc, mask){
 function rndMaxSec(nc,sr){ const t=nc<=2?600:Math.floor(1800/nc); return sr>96000?Math.floor(t*96000/sr):t; }   /* every KAIJU-BLUE take fits (10 min stereo, 200 s 5.1, up to 96 kHz); above 96 kHz the limit shrinks so memory stays the same */
 function rndDur(s){ return s>=120&&s%60===0?(s/60)+' minutes':s>=60?Math.floor(s/60)+' min '+(s%60)+' s':s+' s'; }
 /* one file in, one rendered file out (a Blob and a name); the same call the take store will use */
+/* r24: what a file is, from its first bytes alone: a WAV's format and data size (null when it is not a WAV this reader takes) */
+function rndHead(ab, total){
+  const n=ab.byteLength; if(n<12) return null;
+  const dv=new DataView(ab), tg=o=>String.fromCharCode(dv.getUint8(o),dv.getUint8(o+1),dv.getUint8(o+2),dv.getUint8(o+3));
+  if(tg(0)!=='RIFF'||tg(8)!=='WAVE') return null;
+  let o=12, fm=null;
+  while(o+8<=n){
+    const id=tg(o), sz=dv.getUint32(o+4,true), b=o+8, open=(sz===0xFFFFFFFF||b+sz>total);
+    if(id==='data'){ if(!fm) return null; const dL=open?total-b:sz, bps=fm.bits>>3, ba=fm.ba||fm.ch*bps; if(fm.ch<1||bps<1||ba<fm.ch*bps) return null; return { t:fm.t, ch:fm.ch, sr:fm.sr, bits:fm.bits, ba:ba, dO:b, dL:dL, fr:Math.floor(dL/ba) }; }
+    if(id==='fmt '&&sz>=16&&b+16<=n){ let t=dv.getUint16(b,true); if(t===0xFFFE&&sz>=26&&b+26<=n) t=dv.getUint16(b+24,true); fm={ t:t, ch:dv.getUint16(b+2,true), sr:dv.getUint32(b+4,true), ba:dv.getUint16(b+12,true), bits:dv.getUint16(b+14,true) }; }
+    o=b+sz+(sz&1);
+  }
+  return null;
+}
+/* r24: a compressed file's length as the browser's own player reads it (0 when it cannot tell within 5 s) */
+function rndMediaSec(f){
+  return new Promise(res=>{
+    let a=null, u='', done=false; const end=x=>{ if(done) return; done=true; clearTimeout(t); try{ a.removeAttribute('src'); a.load(); }catch(_){} try{ URL.revokeObjectURL(u); }catch(_){} res(x>0&&isFinite(x)?x:0); };
+    const t=setTimeout(()=>end(0),5000);
+    try{ a=document.createElement('audio'); a.preload='metadata'; a.muted=true; a.onloadedmetadata=()=>end(a.duration); a.onerror=()=>end(0); u=URL.createObjectURL(f); a.src=u; }catch(_){ end(0); }
+  });
+}
+/* r24: refuse a file over the limit before it is read whole and decoded (the same limits and words as after decoding) */
+async function rndPre(f){
+  const sz=f.size||0; if(!sz) return;
+  let h=null; try{ h=rndHead(await blobRead(f.slice(0,Math.min(sz,1048576))), sz); }catch(_){ h=null; }
+  if(h){
+    if(!(h.sr>=8000&&h.sr<=384000)) return;   /* rndOne says what is wrong with the rate */
+    const lay=RND_LAY[h.ch], mx=rndMaxSec(h.ch,h.sr);
+    if(h.fr>h.sr*mx) throw new Error('longer than '+rndDur(mx)+(h.ch>2&&lay?' for '+lay.n:'')+(h.sr>96000?' at '+h.sr/1000+' kHz':''));
+    return;
+  }
+  if(typeof document==='undefined'||sz<4194304) return;   /* small compressed files decode in little memory */
+  const fa=(typeof fileAudio!=='undefined'&&fileAudio&&SRC.file===f)?fileAudio.duration:0;   /* the player already knows this file's length */
+  const sec=(fa>0&&isFinite(fa))?fa:await rndMediaSec(f), mx=rndMaxSec(2,48000);
+  if(sec>mx+1) throw new Error('longer than '+rndDur(mx));
+}
 async function rndOne(f, onProg, reg){
+  await rndPre(f);
   let ab=await blobRead(f);
   let src=rndWav(ab); if(!src) src=await rndDecode(ab);
   ab=null;
@@ -2732,7 +2784,16 @@ const tsId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
    -1 dBFS); TPDF dither to 16 bits. Throws on a silent take. Returns { blob, sec, ch, db }. */
 async function ringMake(blob){
   const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext; if(!OC) throw new Error('this browser cannot decode audio here');
-  const SR=48000, ab=await blob.arrayBuffer();
+  const SR=48000;
+  /* r24: a WAV take longer than 33 s is cut to its first 33.1 s before decoding (silence trim at most 3 s, then 30 s): the result is the same */
+  let src=blob;
+  try{ const sz=blob.size||0, h=sz>65536?rndHead(await blob.slice(0,Math.min(sz,1048576)).arrayBuffer(),sz):null;
+    if(h&&h.sr>=8000&&h.sr<=384000&&(h.t===1||h.t===3)&&h.bits%8===0&&h.ba===h.ch*(h.bits>>3)){ const need=Math.ceil(h.sr*33.1)*h.ba;
+      if(h.dL>need&&h.dO+need<=sz){ const hb=new ArrayBuffer(44), v=new DataView(hb), w=(o,t)=>{ for(let i=0;i<4;i++) v.setUint8(o+i,t.charCodeAt(i)); };
+        w(0,'RIFF'); v.setUint32(4,36+need,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,h.t,true); v.setUint16(22,h.ch,true);
+        v.setUint32(24,h.sr,true); v.setUint32(28,h.sr*h.ba,true); v.setUint16(32,h.ba,true); v.setUint16(34,h.bits,true); w(36,'data'); v.setUint32(40,need,true);
+        src=new Blob([hb,blob.slice(h.dO,h.dO+need)],{type:'audio/wav'}); } } }catch(_){ src=blob; }
+  const ab=await src.arrayBuffer();
   const buf=await new Promise((res,rej)=>{ const c=new OC(1,1,SR); try{ const p=c.decodeAudioData(ab,res,rej); if(p&&p.catch) p.catch(rej); }catch(e){ rej(e); } });
   const nc=buf.numberOfChannels, n=buf.length, ch=[]; for(let c=0;c<nc;c++) ch.push(buf.getChannelData(c));
   const K=Math.SQRT1_2, MAP={3:'LRX',4:'LRlr',5:'LRXlr',6:'LRCXlr',8:'LRCXlrlr'}[nc];
@@ -2759,10 +2820,10 @@ async function ringMake(blob){
 /* r21: SAVE, RING and the last render, for the takes drawer */
 let RLAST=null;
 function tkSv(r){ const b=document.createElement('button'); b.className='tog'; b.type='button'; b.textContent='SAVE'; b.title='save this take to the device, as it is stored';
-  b.addEventListener('click',()=>{ if(!r.blob){ warn('that take has no audio here'); return; } const n=String(r.name||'take.wav'); saveBytes(r.blob,/\.wav$/i.test(n)?n:n+'.wav'); say('saved '+n); }); return b; }
+  b.addEventListener('click',()=>{ if(!r.blob){ warn('that take has no audio here'); return; } const n=tkCut(r.name||'take.wav',120); saveBytes(r.blob,/\.wav$/i.test(n)?n:n+'.wav'); say('saved '+n); }); return b; }
 function tkRg(r){ const b=document.createElement('button'); b.className='tog'; b.type='button'; b.textContent='RING'; b.title='save as a ringtone: 16-bit WAV a phone accepts, up to 30 s, peak -1 dBFS';
   b.addEventListener('click',()=>{ if(b.disabled) return; if(!r.blob){ warn('that take has no audio here'); return; } b.disabled=true; b.textContent='…';
-    ringMake(r.blob).then(x=>{ const n=String(r.name||'take').replace(/\.wav$/i,'')+'-ringtone.wav'; saveBytes(x.blob,n); say('ringtone saved · '+n+' · '+x.sec.toFixed(1)+' s · '+(x.ch===1?'mono':'stereo')+' 16-bit'); })
+    ringMake(r.blob).then(x=>{ const n=tkCut(String(r.name||'take').replace(/\.wav$/i,''),100)+'-ringtone.wav'; saveBytes(x.blob,n); say('ringtone saved · '+n+' · '+x.sec.toFixed(1)+' s · '+(x.ch===1?'mono':'stereo')+' 16-bit'); })
       .catch(e=>warn('ringtone failed: '+String(e&&e.message||e))).then(()=>{ b.disabled=false; b.textContent='RING'; }); }); return b; }
 function tkLast(){ const row=document.createElement('div'), d=document.createElement('div'); row.className='tkrow'; d.className='note tklast'; d.textContent='last render · '+RLAST.name.replace(/\.wav$/i,''); row.append(d,tkRg(RLAST)); return row; }
 /* ── TAKES: pick a take from KAIJU-BLUE (same origin) and send the processed one back ──
@@ -2779,6 +2840,10 @@ function tkOrig(r,a){
   return /^HG_/i.test(String(r.name||''))?'hearthgloam':'';
 }
 const TK_CH={1:'mono',2:'stereo',3:'2.1',4:'quad',5:'4.1',6:'5.1',8:'7.1'};
+/* r24: what a record says is shown only when it makes sense: a length or rate that is not a positive finite number shows as 0, a name is clipped */
+const tkNum=x=>{ x=+x; return x>0&&x<1e12?x:0; };
+const tkCut=(x,n)=>{ x=String(x==null?'':x); return x.length>n?x.slice(0,n-1)+'…':x; };
+const tkChs=c=>{ const n=+c; return TK_CH[n]||(n>=1&&n<=64&&(n|0)===n?n+' ch':'? ch'); };
 function tkDraw(){
   const box=$('takelist'); if(!box||!TK_OPEN) return;
   TS.list().then(a=>{
@@ -2791,7 +2856,7 @@ function tkDraw(){
     if(!a.length){ const d=document.createElement('div'); d.className='note'; d.textContent='no takes · open KAIJU-BLUE or HEARTHGLOAM from the same address'; box.appendChild(d); return; }
     a.forEach(r=>{
       const b=document.createElement('button'); b.className='tog'; b.type='button';
-      const o=tkOrig(r,all); b.textContent=(r.from==='ossuary'?(o?o+' › ':'')+'ossuary':(tkApp(r)||'take'))+' · '+String(r.name||'take').replace(/\.wav$/i,'')+' · '+(+r.sec||0).toFixed(1)+' s · '+(TK_CH[r.ch]||r.ch+' ch')+' · '+((+r.sr||0)/1000)+'k';
+      const o=tkOrig(r,all), nm=String(r.name||'take').replace(/\.wav$/i,''); b.textContent=(r.from==='ossuary'?(o?tkCut(o,24)+' › ':'')+'ossuary':(tkCut(tkApp(r),24)||'take'))+' · '+tkCut(nm,60)+' · '+tkNum(r.sec).toFixed(1)+' s · '+tkChs(r.ch)+' · '+(Math.round(tkNum(r.sr))/1000)+'k'; if(nm.length>60) b.title=tkCut(nm,300);
       if(TAKE_SRC&&TAKE_SRC.id===r.id&&SRC.file===TAKE_SRC.file) b.classList.add('on');
       b.addEventListener('click',()=>{ tkLoad(r.id); tkSet(false); });
       if(r.from==='ossuary'&&r.patch){ const row=document.createElement('div'), rc=document.createElement('button'); row.className='tkrow'; rc.className='tog'; rc.type='button'; rc.textContent='RECALL'; rc.title='bring back the settings this take was made with, and the take it was made from'; rc.addEventListener('click',()=>{ tkRecall(r); tkSet(false); }); row.append(b,rc,tkSv(r),tkRg(r)); box.appendChild(row); }
@@ -2814,7 +2879,7 @@ function tkLoad(id){
   if(HOSTED||RND) return;
   TS.get(id).then(r=>{
     if(!r||!r.blob){ warn('that take is gone from the store'); tkDraw(); return; }
-    const f=new File([r.blob],r.name||'take.wav',{type:'audio/wav'});
+    const f=new File([r.blob],tkCut(r.name||'take.wav',120),{type:'audio/wav'});
     TAKE_SRC={ id:r.id, k:r.k||'', file:f, src:r.from==='ossuary'?(r.src||''):tkApp(r) }; fileLoad(f); tkDraw();
   }).catch(err=>warn('take store: '+String(err&&err.message||err)));
 }
@@ -2839,7 +2904,8 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&TK_OPEN){ e.preven
 })();
 /* the long note under PRINT, RENDER, TAKES, GROUPS and MONITOR stays folded behind ? */
 $('bt-help').addEventListener('click',()=>{ const n=$('printnote'), open=n.hidden; n.hidden=!open; $('bt-help').classList.toggle('on',open); $('bt-help').setAttribute('aria-expanded',open?'true':'false'); });
-try{ TS.on(()=>{ if(TK_OPEN) tkDraw(); }); }catch(_){}
+let tkQ=0;   /* r24: messages from other tabs are coalesced: one redraw at most every 150 ms */
+try{ TS.on(()=>{ if(TK_OPEN&&!tkQ) tkQ=setTimeout(()=>{ tkQ=0; tkDraw(); },150); }); }catch(_){}
 /* after a render of a take that came from the store: the processed version goes back, with the patch that made it */
 async function tkSendBack(f,r){
   if(!TAKE_SRC||TAKE_SRC.file!==f) return '';
